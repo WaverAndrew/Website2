@@ -6,7 +6,7 @@
     /* Near-black ink */
     --accent-color: var(--ink-soft);
     /* Muted ink-grey */
-    --font-main: var(--font-serif);
+    --font-main: var(--font-mono);
 }
 
 body,
@@ -32,33 +32,6 @@ html {
     position: relative;
     width: 100vw;
     height: 100vh;
-}
-
-/* Loading screen */
-#loading-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--paper);
-    transition: opacity 1s ease;
-}
-
-.loader {
-    width: 36px;
-    height: 36px;
-    border: 2px solid var(--blue-100);
-    border-top-color: var(--ink);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
 }
 
 /* Cream overlay the nebula dissolves into on the way to the essays list */
@@ -184,7 +157,7 @@ body.transitioning #footer-credit {
 .award-content h3 {
     font-size: 1.2rem;
     margin: 0 0 0.3rem 0;
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: 0.02em;
 }
 
@@ -225,7 +198,7 @@ body.transitioning #footer-credit {
 
 .card-title {
     font-size: 1.2rem;
-    font-weight: bold;
+    font-weight: 400;
     margin: 0;
     color: var(--text-color);
 }
@@ -264,7 +237,7 @@ body.transitioning #footer-credit {
 }
 
 #bio-text {
-    font-family: var(--font-serif);
+    font-family: var(--font-mono);
     font-size: 1.1rem;
     line-height: 1.6;
     max-width: 600px;

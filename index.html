@@ -51,16 +51,7 @@
       }
     }
     </script>
-
-    <!-- Preconnect to the CDNs on the critical path -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Shared fonts (PT Serif + Geist Mono) — matches the essays pages -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Geist+Mono:wght@400;600&display=swap"
-        rel="stylesheet">
 
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="nav.css">
@@ -76,16 +67,20 @@
     <script type="importmap">
         {
             "imports": {
-                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"
+                "three": "assets/vendor/three.module.min.js"
             }
         }
     </script>
+
+    <link rel="preload" href="assets/fonts/cutive-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/libre-caslon-display-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="modulepreload" href="assets/vendor/three.module.min.js">
+    <link rel="modulepreload" href="main.js">
+    <link rel="modulepreload" href="data.js">
+    <link rel="preload" href="assets/disc.png" as="image">
 </head>
 
 <body>
-    <div id="loading-screen">
-        <div class="loader"></div>
-    </div>
 
     <!-- Cream overlay the nebula dissolves into before handing off to the essays list -->
     <div id="essay-transition"></div>
@@ -157,7 +152,7 @@
     </div>
 
     <!-- GSAP -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script defer src="assets/vendor/gsap.min.js"></script>
 
     <!-- Main Script -->
     <script type="module" src="main.js"></script>

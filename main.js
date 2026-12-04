@@ -297,7 +297,7 @@ function init() {
         camera.position.set(isMobile ? 0 : 2, 0, 20); // Center on mobile, offset on desktop
 
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); // Alpha for potential transparency
-        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.setSize(window.innerWidth, window.innerHeight);
         // renderer.toneMapping = THREE.ReinhardToneMapping; // Disable tone mapping for cleaner look
         document.getElementById('canvas-container').appendChild(renderer.domElement);
@@ -336,23 +336,9 @@ function init() {
 
         animate();
 
-        // Fallback: never let the loader hang if the sprite fails to load
-        setTimeout(hideLoadingScreen, 3000);
     } catch (error) {
         console.error("Initialization Error:", error);
     }
-}
-
-// Hide the loading screen as soon as the scene is genuinely ready (first frame
-// drawn + sprite texture loaded), instead of after a fixed delay.
-let loadingHidden = false;
-function hideLoadingScreen() {
-    if (loadingHidden) return;
-    loadingHidden = true;
-    const ls = document.getElementById('loading-screen');
-    if (!ls) return;
-    ls.style.opacity = 0;
-    setTimeout(() => ls.remove(), 600);
 }
 
 // --- Content Creation ---
@@ -417,9 +403,8 @@ function createCentralNebula() {
         transparent: true,
         opacity: 0.85,
         blending: THREE.NormalBlending,
-        // Self-hosted sprite (same image, no slow cross-origin fetch). Once it's
-        // ready the scene looks final, so that's when we drop the loader.
-        map: new THREE.TextureLoader().load('assets/disc.png', hideLoadingScreen)
+        // The page stays readable while the decorative sprite loads.
+        map: new THREE.TextureLoader().load('assets/disc.png')
     });
 
     particleSystem = new THREE.Points(geometry, material);

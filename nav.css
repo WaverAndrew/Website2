@@ -18,7 +18,7 @@
 #home-link {
     font-family: var(--font-serif);
     font-size: 1.2rem;
-    font-weight: bold;
+    font-weight: 400;
     color: var(--ink);
     text-decoration: none;
     cursor: pointer;

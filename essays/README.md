@@ -1,7 +1,7 @@
 # Essays
 
 A static, editorial reading theme inspired by the design language of
-[europe2031.ai](https://europe2031.ai) — PT Serif body + Geist Mono labels, a
+[europe2031.ai](https://europe2031.ai) — Cutive Mono body and labels + Libre Caslon Display headings, a
 warm paper/ink palette, a single blue accent, dark mode, and a self-tracking
 timeline rail. All code here is original; the fonts are loaded from Google Fonts.
 

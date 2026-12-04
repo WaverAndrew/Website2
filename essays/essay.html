@@ -6,9 +6,6 @@
   <title>The Shape of an Argument — Essays</title>
   <meta name="description" content="A sample essay built on the editorial reading theme.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
   <!-- RemixIcon (mobile nav icons only) — non-blocking -->
   <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" /></noscript>
@@ -18,10 +15,14 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"
+        "three": "../assets/vendor/three.module.min.js"
       }
     }
   </script>
+
+    <link rel="preload" href="../assets/fonts/cutive-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/libre-caslon-display-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="modulepreload" href="../assets/vendor/three.module.min.js">
 </head>
 <body class="has-hero">
   <!-- scattered-nebula backdrop -->
@@ -101,8 +102,8 @@
         <p>
           The reading column is capped near 720&nbsp;pixels — about 70
           characters a line — because that's where the eye stops getting tired.
-          Body copy is PT&nbsp;Serif at 18px with generous line-height; section
-          numbers and labels are Geist&nbsp;Mono, uppercase, widely tracked.
+          Body copy is Cutive&nbsp;Mono at 18px with generous line-height; headings
+          use Libre&nbsp;Caslon&nbsp;Display, with uppercase, widely tracked labels.
           The contrast between the two is the whole personality of the design.
         </p>
         <p class="pull">
