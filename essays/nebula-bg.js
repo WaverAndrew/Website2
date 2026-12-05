@@ -4,19 +4,19 @@
 // website. Purely decorative; no interaction.
 import * as THREE from 'three';
 
-let scene, camera, renderer, points, clock;
+let scene, camera, renderer, points, clock, container;
 
 function init() {
-    const container = document.getElementById('nebula-bg');
+    container = document.getElementById('nebula-bg');
     if (!container) return;
 
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
     camera.position.z = 30;
 
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(container.clientWidth, container.clientHeight);
     container.appendChild(renderer.domElement);
 
     const geometry = new THREE.BufferGeometry();
@@ -41,7 +41,7 @@ function init() {
         opacity: 0.35,
         blending: THREE.NormalBlending,
         depthWrite: false,
-        map: new THREE.TextureLoader().load('../assets/disc.png')
+        map: new THREE.TextureLoader().load(new URL('../assets/disc.png', import.meta.url).href)
     });
 
     points = new THREE.Points(geometry, material);
@@ -53,9 +53,9 @@ function init() {
 }
 
 function onResize() {
-    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.aspect = container.clientWidth / container.clientHeight;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(container.clientWidth, container.clientHeight);
 }
 
 function animate() {

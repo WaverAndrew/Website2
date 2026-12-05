@@ -451,10 +451,13 @@ function setupEventListeners() {
     document.getElementById('back-btn').addEventListener('click', resetView);
 
     // Home Link
-    document.getElementById('home-link').addEventListener('click', resetView);
+    if (!document.getElementById('home-link').hasAttribute('href')) {
+        document.getElementById('home-link').addEventListener('click', resetView);
+    }
 }
 
 function openSection(sectionName) {
+    document.getElementById('main-container').scrollIntoView({ behavior: 'instant' });
     console.log("Opening section:", sectionName);
     const data = cvData[sectionName];
 

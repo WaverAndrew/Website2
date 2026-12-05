@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Explore — Andrea Bonarrigo</title>
+    <meta name="description"
+        content="Hi! I am a 21 years old student living in Milan, Italy with a burning passion for startups and technology, currently pursuing a BSc in International Economics & Management at Bocconi University. I started coding at 11 and quickly became passionate about bringing my ideas to life. With each project, I realized my love for startups and that's what I aspire to pursue. Outside of work, I enjoy tennis, snowboarding, and reading.">
+    <meta name="keywords"
+        content="Product Engineer, Software Engineer, Entrepreneur, Bocconi University, Milan, Technology, Startups, Web Development">
+    <meta name="author" content="Andrea Bonarrigo">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://andreabonarrigo.com">
+    <meta property="og:title" content="Andrea Bonarrigo - Product & Software Engineer">
+    <meta property="og:description"
+        content="Passionate software engineer and entrepreneur based in Milan, Italy. Currently pursuing a BSc in Economics at Bocconi University.">
+    <meta property="og:site_name" content="Andrea Bonarrigo Portfolio">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Andrea Bonarrigo - Product & Software Engineer">
+    <meta name="twitter:description"
+        content="Passionate software engineer and entrepreneur based in Milan, Italy. Currently pursuing a BSc in Economics at Bocconi University.">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Andrea Bonarrigo",
+      "jobTitle": "Software Engineer & Entrepreneur",
+      "description": "Passionate software engineer and entrepreneur based in Milan, Italy. Currently pursuing a BSc in Economics at Bocconi University.",
+      "url": "https://andreabonarrigo.com",
+      "sameAs": [
+        "https://github.com/WaverAndrew",
+        "https://linkedin.com/in/andreabonarrigo"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Bocconi University",
+        "description": "Currently pursuing a BSc in Economics"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Milan",
+        "addressCountry": "IT"
+      }
+    }
+    </script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+    <link rel="stylesheet" href="theme.css?v=20261205-7">
+    <link rel="stylesheet" href="nav.css?v=20261205-7">
+    <link rel="stylesheet" href="style.css?v=20261205-7">
+    <!-- RemixIcon (mobile nav icons only) — loaded non-blocking so it's off the critical path -->
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" />
+    </noscript>
+
+    <!-- Three.js (minified build) -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./assets/vendor/three.module.min.js"
+            }
+        }
+    </script>
+
+    <link rel="preload" href="assets/fonts/cutive-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/libre-caslon-display-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="modulepreload" href="assets/vendor/three.module.min.js">
+    <link rel="modulepreload" href="main.js">
+    <link rel="modulepreload" href="data.js">
+    <link rel="preload" href="assets/disc.png" as="image" crossorigin>
+</head>
+
+<body class="portfolio-page">
+
+    <!-- Cream overlay the nebula dissolves into before handing off to the essays list -->
+    <div id="essay-transition"></div>
+
+    <div id="header-container">
+        <a id="home-link" href="index.html">Andrea Bonarrigo</a>
+    </div>
+
+    <div id="footer-credit">Made with &lt;3 in Italy</div>
+
+    <nav id="main-nav">
+        <ul>
+            <li><a href="#" data-section="Education"><span class="nav-text">EDUCATION</span><i
+                        class="ri-graduation-cap-line nav-icon"></i></a></li>
+            <li><a href="#" data-section="Work Experience"><span class="nav-text">WORK</span><i
+                        class="ri-briefcase-line nav-icon"></i></a></li>
+            <li><a href="#" data-section="Research"><span class="nav-text">RESEARCH</span><i
+                        class="ri-flask-line nav-icon"></i></a></li>
+            <li><a href="#" data-section="Projects"><span class="nav-text">PROJECTS</span><i
+                        class="ri-code-s-slash-line nav-icon"></i></a></li>
+            <li><a href="#" data-section="Awards"><span class="nav-text">AWARDS</span><i
+                        class="ri-trophy-line nav-icon"></i></a></li>
+            <li><a href="#" data-section="Essays"><span class="nav-text">ESSAYS</span><i
+                        class="ri-book-2-line nav-icon"></i></a></li>
+        </ul>
+    </nav>
+
+    <div id="main-container">
+        <div id="canvas-wrapper">
+            <div id="canvas-container"></div>
+        </div>
+
+        <div id="content-wrapper">
+
+            <div id="text-content">
+                <h1 id="main-title">A little about me</h1>
+                <h2 id="subtitle">Work, ideas, and everything in between.</h2>
+                <div id="bio-text">
+                    <p>I study Economics at Bocconi University, Milan. I'm currently living in
+                        Santa Cruz, CA, spending my time reading, building, and meeting people. I most recently founded
+                        UBooks.it
+                        and interned at Amazon. Incoming FDSE at Palantir, MSc in Data Science at MIT.</p>
+                    <p>Some of my interests:</p>
+                    <ol>
+                        <li>Artificial Intelligence & Agents</li>
+                        <li>Economics & Game Theory</li>
+                        <li>Startups</li>
+                        <li>Philosophy of Mind</li>
+                    </ol>
+                    <div id="social-links">
+                        <a href="https://github.com/WaverAndrew" target="_blank" aria-label="GitHub">
+                            <i class="ri-github-fill social-icon"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/andreabonarrigo" target="_blank" aria-label="LinkedIn">
+                            <i class="ri-linkedin-box-fill social-icon"></i>
+                        </a>
+                        <a href="https://x.com/WaverAndrew" target="_blank" aria-label="X (Twitter)">
+                            <i class="ri-twitter-x-fill social-icon"></i>
+                        </a>
+                    </div>
+                    <p class="cta">Reach out, I always respond and enjoy meeting new people.</p>
+                    <p><a href="mailto:andrea.bonarrigo@icloud.com">andrea.bonarrigo@icloud.com</a></p>
+                </div>
+                <div id="dynamic-content" class="hidden"></div>
+                <button id="back-btn" class="hidden">← Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GSAP -->
+    <script defer src="assets/vendor/gsap.min.js"></script>
+
+    <!-- Main Script -->
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

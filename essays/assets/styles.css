@@ -45,7 +45,7 @@
 *        { box-sizing: border-box; }
 html     { scroll-behavior: smooth; }
 html {
-  background: var(--white);   /* cream paper sits at the very back */
+  /* The shared artwork remains visible outside the paper document. */
 }
 html, body {
   margin: 0; padding: 0;
@@ -478,3 +478,19 @@ figcaption {
   .body-wrap { display: block; }
   .prose { max-width: none; padding: 0; }
 }
+
+/* Paper reading surface with the homepage artwork continuing down both sides. */
+body {
+  width: calc(100% - 12vw);
+  max-width: 1440px;
+  margin: 100px auto 32px;
+  background: var(--white);
+  position: relative;
+  isolation: isolate;
+  box-shadow: 0 12px 70px #0004;
+}
+@media (max-width: 768px) {
+  body { width: calc(100% - 24px); margin: 110px auto 90px; }
+  .index-wrap { padding-left: 24px; padding-right: 24px; }
+}
+@media print { body { width: 100%; max-width: none; margin: 0; box-shadow: none; } }

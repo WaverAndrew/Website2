@@ -164,3 +164,21 @@
         display: none;
     }
 }
+
+/* Minimal shared navigation over the artwork. */
+#header-container { padding: 0; }
+#home-link, #header-subtitle { color: #f2f2ed; text-shadow: 0 1px 8px #000; }
+#main-nav { padding: 0; }
+#main-nav a, #main-nav a.active, #main-nav a:hover { color: #f2f2ed; text-shadow: 0 1px 8px #000; }
+.home-page #header-subtitle { display: block; font-size: 11px; letter-spacing: .04em; text-transform: none; }
+@media (max-width: 768px) {
+    #header-container { top: 1rem; left: 1rem; }
+    #main-nav { padding: .7rem 0; border: 0; background: linear-gradient(transparent, #111e 30%); }
+}
+
+@media (max-width: 768px) {
+    /* Editorial labels remain usable before the optional icon font loads. */
+    #main-nav .nav-icon { display: none; }
+    #main-nav .nav-text { display: block; font-size: 9px; letter-spacing: .015em; }
+    #main-nav a { padding: .5rem .25rem; }
+}

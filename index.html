@@ -53,40 +53,24 @@
     </script>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-    <link rel="stylesheet" href="theme.css">
-    <link rel="stylesheet" href="nav.css">
-    <link rel="stylesheet" href="style.css">
-    <!-- RemixIcon (mobile nav icons only) — loaded non-blocking so it's off the critical path -->
-    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" />
-    </noscript>
-
-    <!-- Three.js (minified build) -->
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "./assets/vendor/three.module.min.js"
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="theme.css?v=20261205-7">
+    <link rel="stylesheet" href="nav.css?v=20261205-7">
+    <link rel="stylesheet" href="style.css?v=20261205-7">
 
     <link rel="preload" href="assets/fonts/cutive-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/libre-caslon-display-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="modulepreload" href="assets/vendor/three.module.min.js">
-    <link rel="modulepreload" href="main.js">
-    <link rel="modulepreload" href="data.js">
-    <link rel="preload" href="assets/disc.png" as="image">
+    <script type="importmap">
+        { "imports": { "three": "./assets/vendor/three.module.min.js" } }
+    </script>
 </head>
 
-<body>
+<body class="home-page">
 
     <!-- Cream overlay the nebula dissolves into before handing off to the essays list -->
-    <div id="essay-transition"></div>
+
 
     <div id="header-container">
-        <a id="home-link">Andrea Bonarrigo</a>
+        <a id="home-link" href="index.html">Andrea Bonarrigo</a>
         <div id="header-subtitle">Builder. Engineer. Dreamer.</div>
     </div>
 
@@ -94,68 +78,60 @@
 
     <nav id="main-nav">
         <ul>
-            <li><a href="#" data-section="Education"><span class="nav-text">EDUCATION</span><i
+            <li><a href="portfolio.html?s=Education"><span class="nav-text">EDUCATION</span><i
                         class="ri-graduation-cap-line nav-icon"></i></a></li>
-            <li><a href="#" data-section="Work Experience"><span class="nav-text">WORK</span><i
+            <li><a href="portfolio.html?s=Work%20Experience"><span class="nav-text">WORK</span><i
                         class="ri-briefcase-line nav-icon"></i></a></li>
-            <li><a href="#" data-section="Research"><span class="nav-text">RESEARCH</span><i
+            <li><a href="portfolio.html?s=Research"><span class="nav-text">RESEARCH</span><i
                         class="ri-flask-line nav-icon"></i></a></li>
-            <li><a href="#" data-section="Projects"><span class="nav-text">PROJECTS</span><i
+            <li><a href="portfolio.html?s=Projects"><span class="nav-text">PROJECTS</span><i
                         class="ri-code-s-slash-line nav-icon"></i></a></li>
-            <li><a href="#" data-section="Awards"><span class="nav-text">AWARDS</span><i
+            <li><a href="portfolio.html?s=Awards"><span class="nav-text">AWARDS</span><i
                         class="ri-trophy-line nav-icon"></i></a></li>
-            <li><a href="#" data-section="Essays"><span class="nav-text">ESSAYS</span><i
+            <li><a href="essays/index.html"><span class="nav-text">ESSAYS</span><i
                         class="ri-book-2-line nav-icon"></i></a></li>
         </ul>
     </nav>
 
-    <div id="main-container">
-        <div id="canvas-wrapper">
-            <div id="canvas-container"></div>
+    <section class="home-opening" aria-label="About Andrea">
+        <picture class="opening-art">
+            <source media="(max-width: 700px)" srcset="assets/world-background-mobile.webp">
+            <img src="assets/world-background.webp" width="1759" height="894"
+                alt="A child and an adult look toward an inverted city above ancient monuments."
+                fetchpriority="high" decoding="async">
+        </picture>
+        <div class="opening-intro">
+            <h1 class="intro-heading">A little about me.</h1>
+            <p class="opening-bio">I study Economics at Bocconi University, Milan. I'm currently living in Santa Cruz, CA, spending my time reading, building, and meeting people.</p>
+            <p class="opening-bio">I most recently founded UBooks.it and interned at Amazon. Incoming FDSE at Palantir, MSc in Data Science at MIT.</p>
+            <a class="opening-contact" href="mailto:andrea.bonarrigo@icloud.com">Get in touch ↗</a>
         </div>
+    </section>
 
-        <div id="content-wrapper">
-
-            <div id="text-content">
-                <h1 id="main-title">I am</h1>
-                <h2 id="subtitle">Andrea Bonarrigo</h2>
-                <div id="bio-text">
-                    <p>I study Economics at Bocconi University, Milan. I'm currently living in
-                        Santa Cruz, CA, spending my time reading, building, and meeting people. I most recently founded
-                        UBooks.it
-                        and interned at Amazon. Incoming FDSE at Palantir, MSc in Data Science at MIT.</p>
-                    <p>Some of my interests:</p>
-                    <ol>
-                        <li>Artificial Intelligence & Agents</li>
-                        <li>Economics & Game Theory</li>
-                        <li>Startups</li>
-                        <li>Philosophy of Mind</li>
-                    </ol>
-                    <div id="social-links">
-                        <a href="https://github.com/WaverAndrew" target="_blank" aria-label="GitHub">
-                            <i class="ri-github-fill social-icon"></i>
-                        </a>
-                        <a href="https://linkedin.com/in/andreabonarrigo" target="_blank" aria-label="LinkedIn">
-                            <i class="ri-linkedin-box-fill social-icon"></i>
-                        </a>
-                        <a href="https://x.com/WaverAndrew" target="_blank" aria-label="X (Twitter)">
-                            <i class="ri-twitter-x-fill social-icon"></i>
-                        </a>
-                    </div>
-                    <p class="cta">Reach out, I always respond and enjoy meeting new people.</p>
-                    <p><a href="mailto:andrea.bonarrigo@icloud.com">andrea.bonarrigo@icloud.com</a></p>
-                </div>
-                <div id="dynamic-content" class="hidden"></div>
-                <button id="back-btn" class="hidden">← Back</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- GSAP -->
-    <script defer src="assets/vendor/gsap.min.js"></script>
-
-    <!-- Main Script -->
-    <script type="module" src="main.js"></script>
+    <main class="home-notes" id="about">
+        <div id="nebula-bg" aria-hidden="true"></div>
+        <section>
+            <p class="note-label">01 / Interests</p>
+            <h2>What holds my attention.</h2>
+            <ul><li>Artificial Intelligence &amp; Agents</li><li>Economics &amp; Game Theory</li><li>Startups</li><li>Philosophy of Mind</li></ul>
+        </section>
+        <section>
+            <p class="note-label">02 / Elsewhere</p>
+            <h2>Always happy to talk.</h2>
+            <p>Reach out, I always respond and enjoy meeting new people.</p>
+            <a href="mailto:andrea.bonarrigo@icloud.com">andrea.bonarrigo@icloud.com ↗</a>
+            <div class="home-socials"><a href="https://github.com/WaverAndrew" target="_blank" rel="noopener">GitHub ↗</a><a href="https://linkedin.com/in/andreabonarrigo" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://x.com/WaverAndrew" target="_blank" rel="noopener">X ↗</a></div>
+            <a href="portfolio.html">Explore my work and background →</a>
+        </section>
+    </main>
+    <script type="module">
+        const panel = document.getElementById('about');
+        const observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            import('./essays/nebula-bg.js?v=20261205-7').catch(console.error);
+        }, { rootMargin: '200px' });
+        observer.observe(panel);
+    </script>
 </body>
-
 </html>
