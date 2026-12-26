@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Have a F***ing Opinion — Andrea Bonarrigo</title>
+  <meta name="description" content="Lessons from a Year as an FDE — reflections on forward deployed engineering, breaking inherited abstractions, setting direction, and building towards ambition.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Have a F***ing Opinion: Lessons from a Year as an FDE">
+  <meta property="og:description" content="Reflections from a year as a Forward Deployed Engineer at Palantir.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <!-- RemixIcon (mobile nav icons only) — non-blocking -->
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" /></noscript>
+  <link rel="stylesheet" href="../theme.css?v=20261205-7">
+  <link rel="stylesheet" href="../nav.css?v=20261205-7">
+  <link rel="stylesheet" href="assets/styles.css?v=20261205-7">
+  <style>
+    .hero-image--cover {
+      object-fit: cover;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--rule);
+    }
+    .hero-pdf-link {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      border-bottom: 1px solid var(--blue-100);
+      padding-bottom: 2px;
+      transition: border-color .22s var(--ease-out);
+    }
+    .hero-pdf-link:hover { border-bottom-color: var(--blue-700); }
+    .body-wrap {
+      grid-template-columns: 110px minmax(0, 760px) 110px;
+      justify-content: center;
+    }
+    .essay-figure {
+      margin: 18px 0;
+      max-width: 520px;
+    }
+    .essay-figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+    }
+    .essay-figure img.archival {
+      filter: sepia(10%) contrast(1.05);
+    }
+    .quote-attr {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 13px;
+      color: var(--blue-600);
+      text-align: right;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../assets/vendor/three.module.min.js"
+      }
+    }
+  </script>
+
+  <link rel="preload" href="../assets/fonts/cutive-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/libre-caslon-display-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="../assets/vendor/three.module.min.js">
+</head>
+<body class="has-hero">
+  <!-- scattered-nebula backdrop -->
+  <div id="nebula-bg"></div>
+
+  <!-- consolidated site header (shared with the nebula landing) -->
+  <div id="header-container">
+    <a id="home-link" href="../index.html">Andrea Bonarrigo</a>
+    <div id="header-subtitle">Builder. Engineer. Dreamer.</div>
+  </div>
+
+  <nav id="main-nav">
+    <ul>
+      <li><a href="../portfolio.html?s=Education"><span class="nav-text">EDUCATION</span><i class="ri-graduation-cap-line nav-icon"></i></a></li>
+      <li><a href="../portfolio.html?s=Work%20Experience"><span class="nav-text">WORK</span><i class="ri-briefcase-line nav-icon"></i></a></li>
+      <li><a href="../portfolio.html?s=Research"><span class="nav-text">RESEARCH</span><i class="ri-flask-line nav-icon"></i></a></li>
+      <li><a href="../portfolio.html?s=Projects"><span class="nav-text">PROJECTS</span><i class="ri-code-s-slash-line nav-icon"></i></a></li>
+      <li><a href="../portfolio.html?s=Awards"><span class="nav-text">AWARDS</span><i class="ri-trophy-line nav-icon"></i></a></li>
+      <li><a href="index.html" class="active"><span class="nav-text">ESSAYS</span><i class="ri-book-2-line nav-icon"></i></a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="hero-title">
+      <div class="hero-kicker">Essay · Dec 2026 · 8 min read</div>
+      <h1 class="hero-mark">Have a F***ing<br>Opinion</h1>
+      <p class="hero-sub">Lessons from a Year as an FDE</p>
+      <a class="hero-pdf-link" href="assets/chronicles-of-an-fde/have-a-fking-opinion.pdf" target="_blank" rel="noopener">Read / Download PDF ↗</a>
+    </div>
+
+    <div class="hero-preamble">
+      <p>
+        As this year comes to an end, so does my first year as a Forward Deployed Engineer at Palantir, a year that took me on more than 50 flights around the world, meeting and working with Fortune 100 companies along the way. Having seen hundreds of FDE job postings and spoken with people doing the role across different companies, I wanted to take a step back and reflect on what being an FDE actually means, what it is not, and why I believe the role is unlikely to be automated anytime soon. In fact, I would argue there has never been a better time to become one.
+      </p>
+    </div>
+
+    <div class="hero-illustration">
+      <img class="hero-image hero-image--cover" src="assets/chronicles-of-an-fde/lighthouse-stormy-sea.jpg" alt="A stone lighthouse casting a warm beam across a stormy twilight sea toward a sailboat">
+    </div>
+  </section>
+
+  <!-- ============================ BODY ============================ -->
+  <div class="body-wrap">
+    <!-- the rail builds itself from the [data-chapter] sections below -->
+    <nav class="rail" aria-label="Sections">
+      <ul class="rail-list" data-rail></ul>
+    </nav>
+
+    <article class="prose">
+      <section class="chapter" id="opening" data-chapter data-label="Intro">
+        <p class="lede">
+          When I joined my first deployment, I thought my job was to be a translator between the intentions of a customer and their technical implementation: listening, understanding, translating, executing. Then, on my very first day, an FDE with a decade of experience told me something I have increasingly come to appreciate as perhaps the most important principle of the job: <strong>always have a f***ing opinion.</strong>
+        </p>
+      </section>
+
+      <section class="chapter" id="creating-software" data-chapter data-label="01">
+        <h2>1. Creating something people want to use.</h2>
+        <p>
+          I have spent hours sitting with users, helping them vibe-code the things they wanted to use, because I wanted to see how far they could push themselves and what would happen when they hit the limits. And I realised something extremely interesting: at some point over the last year, models went from being too dumb to let a non-technical user build something satisfactory to, paradoxically, being almost too good at following instructions.
+        </p>
+        <p>
+          The deeper problem is philosophical: UI aside, software architecture embodies a particular understanding of how work should be done, what the workflows are and where users need to plug in their expertise; in some sense, software is a ski lift that helps them climb <em>their</em> mountain.
+        </p>
+        <blockquote>
+          <p>“If you choose not to decide, you still have made a choice.”</p>
+          <span class="quote-attr">— Neil Peart (Rush, “Freewill”)</span>
+        </blockquote>
+        <p>
+          Software generated entirely from the relatively shallow prompts a non-technical user can provide tends to inherit the opinions of the model itself. A model is trained on what is “best practice”, while a user’s specific workflows are, almost by definition, out of distribution, and the nuances that make something genuinely useful to <em>them</em> almost never make it into a three-line prompt. Whatever the user leaves undecided, the model decides for them, and so they keep iterating on something that feels obnoxiously far away from what they would like to use, and increasingly alien to the way they think.
+        </p>
+        <p>
+          What makes it worse is that when users do push back, the only reference they have is what they already know. What I kept finding myself looking at were copies of their existing setups recreated on a different platform, at best an Excel spreadsheet and an SAP dashboard combined into one interface: perhaps more convenient, but fundamentally unchanged.
+        </p>
+        <p>
+          So users get caught between a model that pulls everything towards the generic and their own instinct to pull it back towards the familiar, and neither leads anywhere new. They get stuck in a local maximum, a little better than where they started but nowhere near what is possible, or, as Ford would have put it, “If you had asked people what they wanted, they would have asked for faster horses.”
+        </p>
+      </section>
+
+      <section class="chapter" id="meta-theatre" data-chapter data-label="02">
+        <h2>2. Breaking the meta-theatre.</h2>
+        <blockquote>
+          <p>“Suppose that, just at the climax… someone should suddenly tear a hole in the paper ceiling over the stage—what would happen? Orestes would be quite flabbergasted by that hole in the sky.”</p>
+          <span class="quote-attr">— Pirandello, <em>Il fu Mattia Pascal</em></span>
+        </blockquote>
+        <figure class="essay-figure">
+          <img class="archival" src="assets/chronicles-of-an-fde/pirandello-six-characters-1925.png" alt="Historical 1925 stage photograph of Pirandello's Six Characters in Search of an Author">
+        </figure>
+        <p>
+          As Pirandello suggests, after years of play people stop trying to reinvent the theatre and blindly accept what they have come to regard as fundamental truths. Think about Excel: the idea that it is the right place for certain analyses doesn’t come from some fundamental truth about Excel, but from the fact that we cannot afford to reinvent how we do everything every single day. It’s evolution working, our minds building abstractions that let us navigate complexity without reconsidering every decision from first principles.
+        </p>
+        <p>
+          And so after twenty years doing a job, you might have internalised every nuance of its complexity and still find yourself operating within abstractions you adopted years ago, like a spider that never moves the branches but simply anchors its web to wherever they happen to be. The first principles that originally justified those abstractions might have changed or no longer exist at all, and the friction of forcing a fixed solution onto a constantly changing world is what builds frustration.
+        </p>
+        <p>
+          This is the second role of an FDE: breaking the meta-theatre, showing people the abstractions they have built their work around and making them question why they exist in the first place.
+        </p>
+        <p>
+          <strong>An idea can’t be unseen, but it needs to be shown once first.</strong>
+        </p>
+        <p>
+          For me, the most interesting part of the job is not understanding how someone does their work, but why they do it that way: which first principles remain true, and which assumptions in their way of viewing the world no longer are.
+        </p>
+      </section>
+
+      <section class="chapter" id="lighthouse" data-chapter data-label="03">
+        <h2>3. Being a lighthouse at sea.</h2>
+        <figure class="essay-figure">
+          <img src="assets/chronicles-of-an-fde/lighthouse-stormy-sea.jpg" alt="Stone lighthouse on coastal cliffs casting a beam across a stormy sea toward a sailboat">
+        </figure>
+        <p>
+          A good sailor doesn’t try to forecast every adjustment of the sails six months in advance; they know where they want to go and adapt to the wind along the way. Yet businesses want the opposite: they want to know exactly what they will be doing in Q3 2027, how they will get there and what every step will look like.
+        </p>
+        <p>
+          Part of the FDE’s job is to break that expectation, and instead of providing a straight, fictional (and unrealisable, nonetheless!) path, to build a culture of ambition and direction. In the same way a sailor looks towards a lighthouse and adapts to whatever the sea throws at them, you should stand in front of a team as a partner through the storm, not pretending to know exactly how things will unfold, but providing the direction, the conviction and the ambition to get there.
+        </p>
+        <p>
+          What limits people so often is precisely the fact that what they have always done has worked, because it got them here, and so they start believing it must also be the right way of doing things tomorrow.
+        </p>
+        <p>
+          <strong>Certainty is the enemy of ambition</strong>, and being an FDE means making people uncomfortable in the best possible way, showing them how much more ambitious they could be without telling them exactly what to do, so that their experience becomes a foundation for imagining the future rather than a constraint that keeps them in the present.
+        </p>
+        <p>
+          Be a lighthouse at sea.
+        </p>
+      </section>
+
+      <section class="chapter" id="creativity-beam" data-chapter data-label="04">
+        <h2>4. Spark the creativity beam.</h2>
+        <p>
+          I have always thought of creativity as behaving like pressure in physics: when you concentrate a force over a smaller surface the pressure increases, and when there is no clear direction that same force spreads across an enormous surface and its creative pressure dissipates. People become creative when they can channel their energy towards a direction, and geniuses, perhaps, are those who understand which direction is worth channelling it towards.
+        </p>
+        <p>
+          The FDE is the person who takes the creative force of a customer and creates the smallest possible surface through which it can be applied with the highest leverage. You want people to feel they can think about one thing and one thing only, not because everything else is irrelevant, but because concentrating on the highest-priority problem gives them the greatest chance of breaking through it.
+        </p>
+        <p>
+          <strong>Pressure is what breaks the dam, not the force.</strong>
+        </p>
+      </section>
+
+      <section class="chapter" id="ontology" data-chapter data-label="05">
+        <h2>5. You can copy the ontology. You can’t copy the Ontology.</h2>
+        <p>
+          Palantir’s Ontology has been, is, and will continue to be one of its defining differentiators, yet many people now seem to believe they can replicate it by simply creating a semantic layer on top of their datasets. What I find interesting is that the Ontology embodies much of what the FDE represents, and I think about it as having three layers.
+        </p>
+        <p>
+          The first is data, which is abundant in the world: Databricks, Snowflake, Oracle, SAP. Data is raw oil, valuable but only once refined, and a semantic layer gives it some shape without making it useful on its own. The second is the current shape of workflows, where the Ontology maps what the data represents about the world onto how people actually work, something that is increasingly well understood.
+        </p>
+        <p>
+          <strong>But there is a third, deeper layer that is far less discussed: the Ontology represents the ambition of what a workflow can become tomorrow.</strong>
+        </p>
+        <p>
+          When I design an Ontology, I am not trying to replicate what a user thinks their job looks like today, because an AI can do that. <strong>The value comes after you have broken the meta-theatre and redefined what the future of a workflow should look like, and the Ontology should represent the most ambitious version of your business, not simply the most accurate representation of its current state.</strong>
+        </p>
+        <p>
+          You do not adapt your ambition to the data; you force the data into the ambition you have defined. This is why I find it almost tautological to build ontologies on top of databases: a database assumes the data is right, while in reality you start with the business as it exists today, recognise it is insufficient, design the version that should exist tomorrow, and then go looking for the data that makes it possible. And if the data is not there, that is precisely where it needs to be created.
+        </p>
+        <p>
+          <strong>It never starts with the data.</strong>
+        </p>
+      </section>
+
+      <hr class="rule">
+
+      <section class="chapter" id="closing" data-chapter data-label="End">
+        <h2>As an FDE, you embody the change you want to see in the world.</h2>
+        <p>
+          Ultimately, I think this is what makes the role so interesting: an FDE is not simply someone who translates business requirements into technical implementations, but someone who challenges the way people think, expands what they believe is possible, and helps them build towards a future they might not have imagined on their own. And in a world where AI can increasingly build almost anything, the ability to understand what is worth building, why it should exist, and what it could mean for the people using it becomes more valuable, not less.
+        </p>
+      </section>
+    </article>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-wordmark">Essays</div>
+        <p class="footer-strap">A small home for long-form writing.</p>
+      </div>
+      <div class="footer-meta">
+        <span>© <span data-year>2026</span> Andrea Bonarrigo</span>
+        <a href="index.html">All essays</a>
+        <a href="assets/chronicles-of-an-fde/have-a-fking-opinion.pdf" target="_blank" rel="noopener">PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="nebula-bg.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
